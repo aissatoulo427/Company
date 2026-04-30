@@ -5,9 +5,10 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Company — Produits</title>
+    <title>Company - Produits</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"/>
+    <script src="${pageContext.request.contextPath}/js/scripts.js" defer></script>
 </head>
 <body>
 <nav>
@@ -49,7 +50,7 @@
                             <td>
                                 <a class="action-link edit" href="${pageContext.request.contextPath}/products?action=edit&id=${p.id}">Modifier</a>
                                 <a class="action-link del" href="${pageContext.request.contextPath}/products?action=delete&id=${p.id}"
-                                   onclick="return confirm('Supprimer ce produit ?')">Supprimer</a>
+                                   data-confirm="Voulez-vous vraiment supprimer ce produit ? Cette action est irréversible.">Supprimer</a>
                             </td>
                         </tr>
                     </c:forEach>

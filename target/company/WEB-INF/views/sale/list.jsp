@@ -5,9 +5,10 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Company — Ventes</title>
+    <title>Company - Ventes</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"/>
+    <script src="${pageContext.request.contextPath}/js/scripts.js" defer></script>
 </head>
 <body>
 <nav>
@@ -45,8 +46,8 @@
                             <td><strong>${s.productName}</strong></td>
                             <td><span class="badge">${s.quantity}</span></td>
                             <td>
-                                <a class="del" href="${pageContext.request.contextPath}/sales?action=delete&id=${s.id}"
-                                   onclick="return confirm('Supprimer cette vente ?')">Supprimer</a>
+                                <a class="action-link del" href="${pageContext.request.contextPath}/sales?action=delete&id=${s.id}"
+                                   data-confirm="Voulez-vous vraiment supprimer cette vente ?">Supprimer</a>
                             </td>
                         </tr>
                     </c:forEach>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Company Application</display-name>
+
+    <!-- ===== Welcome Page ===== -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ===== Auth Filter ===== -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.groupeisi.company.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/welcome</url-pattern>
+        <url-pattern>/products/*</url-pattern>
+        <url-pattern>/purchases/*</url-pattern>
+        <url-pattern>/sales/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ===== Login Servlet ===== -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.groupeisi.company.controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Welcome Servlet ===== -->
+    <servlet>
+        <servlet-name>WelcomeServlet</servlet-name>
+        <servlet-class>com.groupeisi.company.controller.WelcomeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>WelcomeServlet</servlet-name>
+        <url-pattern>/welcome</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Product Servlet ===== -->
+    <servlet>
+        <servlet-name>ProductServlet</servlet-name>
+        <servlet-class>com.groupeisi.company.controller.ProductServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductServlet</servlet-name>
+        <url-pattern>/products</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Purchase Servlet ===== -->
+    <servlet>
+        <servlet-name>PurchaseServlet</servlet-name>
+        <servlet-class>com.groupeisi.company.controller.PurchaseServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PurchaseServlet</servlet-name>
+        <url-pattern>/purchases</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Sale Servlet ===== -->
+    <servlet>
+        <servlet-name>SaleServlet</servlet-name>
+        <servlet-class>com.groupeisi.company.controller.SaleServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SaleServlet</servlet-name>
+        <url-pattern>/sales</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Session Timeout (30 min) ===== -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>

@@ -1,0 +1,71 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Company — Nouvelle Vente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"/>
+</head>
+<body>
+
+<nav>
+    <a href="${pageContext.request.contextPath}/welcome" class="nav-brand">
+        <img src="${pageContext.request.contextPath}/images/logo.png" alt="Logo" class="nav-logo"/>
+        <span>Company</span>
+    </a>
+    <div class="nav-links">
+        <a href="${pageContext.request.contextPath}/welcome">Dashboard</a>
+        <a href="${pageContext.request.contextPath}/products">Produits</a>
+        <a href="${pageContext.request.contextPath}/sales">Ventes</a>
+    </div>
+    <div class="nav-user">
+        <span class="badge-user">${sessionScope.user}</span>
+        <a href="${pageContext.request.contextPath}/welcome?action=logout" class="btn-logout">Déconnexion</a>
+    </div>
+</nav>
+
+<main>
+    <div class="form-card">
+        <h2>Nouvelle vente</h2>
+        
+        <form id="saleForm" method="post" action="${pageContext.request.contextPath}/sales">
+            
+            <div class="form-group">
+                <label for="productId">Produit vendu</label>
+                <select id="productId" name="productId" required>
+                    <option value="" disabled selected>-- Choisir un produit --</option>
+                    <c:forEach var="p" items="${products}">
+                        <option value="${p.id}">${p.name} (Stock: ${p.stock})</option>
+                    </c:forEach>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="quantity">Quantité vendue</label>
+                <input id="quantity" type="number" name="quantity" min="1" placeholder="Ex: 5" required/>
+            </div>
+            
+            <div class="form-group">
+                <label for="dateS">Date de la vente</label>
+                <input id="dateS" type="date" name="dateS" required/>
+            </div>
+            
+            <div class="form-actions">
+                <button id="btnSaveSale" type="submit" class="btn-save">Enregistrer la vente</button>
+                <a href="${pageContext.request.contextPath}/sales" class="btn-cancel">Annuler</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    // Par défaut, mettre la date du jour
+    document.getElementById('dateS').valueAsDate = new Date();
+</script>
+
+</body>
+</html>
